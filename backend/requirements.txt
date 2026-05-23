@@ -115,3 +115,5 @@ wcwidth==0.2.14
 webencodings==0.5.1
 Werkzeug==3.0.1
 wordcloud==1.9.5
+
+gunicorn==21.2.0

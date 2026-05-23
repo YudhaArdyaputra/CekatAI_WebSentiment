@@ -6,7 +6,7 @@
 import { getModelDisplayName } from '../constants/modelConfig';
 
 // API Configuration
-const API_BASE_URL = 'http://localhost:5000';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 const API_ENDPOINTS = {
     PREDICT: '/predict',
     PREDICT_ALL: '/predict_all'

@@ -6,6 +6,12 @@ import { PROGRESS_GRADIENTS } from '../constants/styles';
 import { getSentimentColorClass } from '../utils/formatters';
 import LoadingSkeleton from '../components/ui/LoadingSkeleton';
 
+const SUGGESTIONS = [
+    { label: 'Positif', text: 'Aplikasi ini sangat bagus dan sangat membantu pekerjaan saya sehari-hari. Fiturnya lengkap dan mudah digunakan.', color: 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/20 border-emerald-200 dark:border-emerald-800/30 hover:bg-emerald-100 dark:hover:bg-emerald-900/40' },
+    { label: 'Netral', text: 'Fungsi dan manfaat cekat ai ini apa ya?', color: 'text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-neutral-800 border-slate-200 dark:border-neutral-700 hover:bg-slate-200 dark:hover:bg-neutral-700/70' },
+    { label: 'Negatif', text: 'Sangat buruk, harga mahal tapi respon ai nya ngaco dan ga nyambung', color: 'text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800/30 hover:bg-red-100 dark:hover:bg-red-900/40' }
+];
+
 const LiveDemo = () => {
     const [inputText, setInputText] = useState('');
     const [results, setResults] = useState(null);
@@ -55,8 +61,22 @@ const LiveDemo = () => {
                             value={inputText}
                             onChange={(e) => setInputText(e.target.value)}
                             placeholder="Masukkan kalimat ulasan di sini... Contoh: 'Aplikasinya bagus tapi fiturnya kurang lengkap'"
-                            className="w-full h-64 bg-slate-50 dark:bg-neutral-900 border border-slate-200 dark:border-neutral-700 rounded-2xl p-5 text-slate-800 dark:text-slate-200 placeholder:text-slate-400 dark:placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/30 focus:border-blue-500 transition-all resize-none shadow-inner"
+                            className="w-full h-64 bg-slate-50 dark:bg-neutral-900 border border-slate-200 dark:border-neutral-700 rounded-2xl p-5 text-slate-800 dark:text-slate-200 placeholder:text-slate-400 dark:placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/30 focus:border-blue-500 transition-all resize-none shadow-inner mb-4"
                         />
+
+                        {/* Suggestions */}
+                        <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-sm font-medium text-slate-500 dark:text-slate-400 mr-1">Saran input:</span>
+                            {SUGGESTIONS.map((sug, idx) => (
+                                <button
+                                    key={idx}
+                                    onClick={() => setInputText(sug.text)}
+                                    className={`text-xs font-medium px-3 py-1.5 rounded-full border transition-all ${sug.color}`}
+                                >
+                                    {sug.label}
+                                </button>
+                            ))}
+                        </div>
                     </div>
 
                     <div className="flex justify-end">
